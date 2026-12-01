@@ -21,9 +21,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         shell: pwsh
         run: |
-          $z = Get-ChildItem -Filter *.zip | Sort-Object { if ($_.Name -match 'v(\d+)') { [int]$Matches[1] } else { 0 } }, Name | Select-Object -Last 1
-          Write-Host "Using $($z.Name)"
-          Expand-Archive -Path $z.FullName -DestinationPath src
+          $zs = Get-ChildItem -Filter *.zip | Sort-Object { if ($_.Name -match 'v(\d+)') { [int]$Matches[1] } else { 0 } }, Name
+          foreach ($z in $zs) { Write-Host "Unpacking $($z.Name)"; Expand-Archive -Path $z.FullName -DestinationPath src -Force }
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
       - name: Configure
