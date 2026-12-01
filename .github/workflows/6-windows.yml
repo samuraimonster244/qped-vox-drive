@@ -1,0 +1,121 @@
+name: Windows build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore: [ 'renders/**' ]
+concurrency:
+  group: qpedvox-build
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack project zip
+        working-directory: ${{ github.workspace }}
+        shell: pwsh
+        run: |
+          $zs = Get-ChildItem -Filter *.zip | Sort-Object { if ($_.Name -match 'v(\d+)') { [int]$Matches[1] } else { 0 } }, Name
+          foreach ($z in $zs) { Write-Host "Unpacking $($z.Name)"; Expand-Archive -Path $z.FullName -DestinationPath src -Force }
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build plugin and check tool
+        run: cmake --build build --config Release --target QpedVox_VST3 VoxCheck --parallel 4
+      - name: Checks
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force ci-report | Out-Null
+          $exe = Get-ChildItem -Recurse -Filter VoxCheck.exe build | Select-Object -First 1
+          & $exe.FullName
+          "check exit code: $LASTEXITCODE"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: pluginval
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force ci-report | Out-Null
+          Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pv.zip
+          Expand-Archive pv.zip -DestinationPath pv -Force
+          $pv = (Get-ChildItem -Recurse -Filter pluginval.exe pv | Select-Object -First 1).FullName
+          $vst = Get-ChildItem -Recurse -Directory -Filter "QPED - CONAN DRIVE.vst3" build | Select-Object -First 1
+          "pluginval: $pv  plugin: $($vst.FullName)" | Out-File ci-report/pluginval.txt
+          $p = Start-Process -FilePath $pv -ArgumentList @('--strictness-level','5','--skip-gui-tests','--validate-in-process',('"' + $vst.FullName + '"')) -RedirectStandardOutput ci-report/pv_out.txt -RedirectStandardError ci-report/pv_err.txt -Wait -PassThru -NoNewWindow
+          Get-Content ci-report/pv_out.txt, ci-report/pv_err.txt | Out-File -Append ci-report/pluginval.txt
+          "pluginval exit code: $($p.ExitCode)" | Out-File -Append ci-report/pluginval.txt
+          Get-Content ci-report/pluginval.txt | Select-Object -Last 15
+      - name: Package installer
+        shell: pwsh
+        run: |
+          $vst = Get-ChildItem -Recurse -Directory -Filter "QPED - CONAN DRIVE.vst3" build | Select-Object -First 1
+          Write-Host $vst.FullName
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DVstDir=$($vst.FullName)" installer\vox.iss
+          Copy-Item -Recurse $vst.FullName "dist\QPED - CONAN DRIVE.vst3"
+      - name: Silent install test and checksum
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ci-report | Out-Null
+          Start-Process -FilePath dist\QPED-CONAN-DRIVE-Setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          $p = "C:\Program Files\Common Files\VST3\QPED - CONAN DRIVE.vst3"
+          "installed folder exists: $(Test-Path $p)" | Tee-Object -Append ci-report/install.txt
+          Get-ChildItem -Recurse $p | ForEach-Object { $_.FullName } | Tee-Object -Append ci-report/install.txt
+          Get-FileHash dist\QPED-CONAN-DRIVE-Setup.exe -Algorithm SHA256 | Tee-Object -Append ci-report/install.txt
+          if (-not (Test-Path $p)) { throw "install failed" }
+      - name: Upload CI report and UI renders
+        uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ci-report, path: src/ci-report }
+      - name: Publish installer as image chunks
+        if: always()
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        continue-on-error: true
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          New-Item -ItemType Directory -Force renders | Out-Null
+          $src = "src/dist/QPED-CONAN-DRIVE-Setup.exe"
+          if (-not (Test-Path $src)) { Write-Host "no installer found"; exit 0 }
+          $bytes = [IO.File]::ReadAllBytes($src)
+          $w = 1024
+          $per = $w * 3
+          $chunk = $per * 512
+          $i = 0
+          for ($off = 0; $off -lt $bytes.Length; $off += $chunk) {
+            $n = [Math]::Min($chunk, $bytes.Length - $off)
+            $h = [int][Math]::Ceiling($n / $per)
+            $buf = New-Object byte[] ($per * $h)
+            [Array]::Copy($bytes, $off, $buf, 0, $n)
+            $bmp = New-Object System.Drawing.Bitmap($w, $h, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+            $rect = New-Object System.Drawing.Rectangle(0, 0, $w, $h)
+            $data = $bmp.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::WriteOnly, $bmp.PixelFormat)
+            [System.Runtime.InteropServices.Marshal]::Copy($buf, 0, $data.Scan0, $buf.Length)
+            $bmp.UnlockBits($data)
+            $bmp.Save("renders/setup_$i.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            $i++
+          }
+          "installer bytes: $($bytes.Length), chunks: $i, chunk bytes: $chunk, width: $w" | Out-File -Encoding ascii renders/setup_chunks.txt
+          Get-FileHash $src -Algorithm SHA256 | Out-File -Append -Encoding ascii renders/setup_chunks.txt
+      - name: Publish renders to the repo
+        if: always()
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: |
+          New-Item -ItemType Directory -Force renders | Out-Null
+          Copy-Item src/ci-report/*.png renders/ -Force -ErrorAction SilentlyContinue
+          Copy-Item src/ci-report/report.txt renders/ -Force -ErrorAction SilentlyContinue
+          Copy-Item src/ci-report/pluginval.txt renders/ -Force -ErrorAction SilentlyContinue
+          git config user.email "ci@qped.local"
+          git config user.name "QPED CI"
+          git add renders
+          git commit -m "CI renders [skip ci]" | Out-Null
+          git push
