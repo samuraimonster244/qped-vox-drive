@@ -1,6 +1,6 @@
-installer bytes: 6129792, chunks: 4, chunk bytes: 1572864, width: 1024
+installer bytes: 6129840, chunks: 4, chunk bytes: 1572864, width: 1024
 
 Algorithm       Hash                                                                   Path
 ---------       ----                                                                   ----
-SHA256          E39FF61154603DF61522A26561D9EDECFFF1295834CD6F605253DEA849701DEA       D:\a\qped-vox-drive\qped-vox-dri?
+SHA256          9AA81CC558E16DCD719077D8CE014CA209C8DAE3AB450AEABBD9278B09A2E920       D:\a\qped-vox-drive\qped-vox-dri?
 
