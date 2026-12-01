@@ -2,7 +2,7 @@ QPED - VOX DRIVE offline checks
 PASS  host-reported latency is 0 samples (getLatencySamples = 0)
 PASS  tail length 0
 PASS  Drive 0 passes the input unchanged (max error < 1e-5) for all 6 types at 44.1/48/96k, blocks 1/64/512
-FAIL  Power off is bit-exact bypass (max error 0.079656273)
+PASS  Power off is bit-exact bypass (max error 0.000000000)
 PASS  impulse in at sample 300 peaks at sample 300 (TUBE), nothing before it: delay 0 samples
 PASS  impulse in at sample 300 peaks at sample 300 (TAPE), nothing before it: delay 0 samples
 PASS  impulse in at sample 300 peaks at sample 300 (XFMR), nothing before it: delay 0 samples
@@ -17,7 +17,7 @@ PASS  TAPE distortion grows with Drive
 PASS  XFMR distortion grows with Drive
   SOFT drive 2: THD -39.5 dB, 2nd -154.8 dB, 3rd -39.3 dB re fundamental, level change 0.24 dB
 PASS  SOFT distortion grows with Drive
-  GRIT drive 2: THD -17.9 dB, 2nd -18.9 dB, 3rd -17.6 dB re fundamental, level change 2.78 dB
+  GRIT drive 2: THD -20.0 dB, 2nd -23.9 dB, 3rd -23.2 dB re fundamental, level change -0.42 dB
 PASS  GRIT distortion grows with Drive
   AIR drive 2: THD -75.6 dB, 2nd -91.3 dB, 3rd -90.5 dB re fundamental, level change 0.03 dB
   TUBE drive 5: THD -25.3 dB, 2nd -26.6 dB, 3rd -28.8 dB re fundamental, level change 0.72 dB
@@ -28,7 +28,7 @@ PASS  TAPE distortion grows with Drive
 PASS  XFMR distortion grows with Drive
   SOFT drive 5: THD -26.9 dB, 2nd -149.8 dB, 3rd -25.8 dB re fundamental, level change 1.12 dB
 PASS  SOFT distortion grows with Drive
-  GRIT drive 5: THD -12.5 dB, 2nd -16.7 dB, 3rd -10.7 dB re fundamental, level change 3.35 dB
+  GRIT drive 5: THD -13.9 dB, 2nd -19.8 dB, 3rd -15.7 dB re fundamental, level change 0.04 dB
 PASS  GRIT distortion grows with Drive
   AIR drive 5: THD -83.5 dB, 2nd -107.5 dB, 3rd -86.1 dB re fundamental, level change 0.05 dB
   TUBE drive 8: THD -21.3 dB, 2nd -24.2 dB, 3rd -22.2 dB re fundamental, level change 1.35 dB
@@ -39,16 +39,16 @@ PASS  TAPE distortion grows with Drive
 PASS  XFMR distortion grows with Drive
   SOFT drive 8: THD -18.4 dB, 2nd -240.0 dB, 3rd -15.8 dB re fundamental, level change 2.69 dB
 PASS  SOFT distortion grows with Drive
-  GRIT drive 8: THD -10.6 dB, 2nd -18.4 dB, 3rd -8.5 dB re fundamental, level change 3.69 dB
+  GRIT drive 8: THD -11.7 dB, 2nd -20.3 dB, 3rd -12.8 dB re fundamental, level change 0.39 dB
 PASS  GRIT distortion grows with Drive
   AIR drive 8: THD -81.9 dB, 2nd -118.5 dB, 3rd -82.0 dB re fundamental, level change 0.05 dB
-FAIL  level match: at Drive 5 all types stay within 0.05 .. 3.35 dB of the input level
+PASS  level match: at Drive 5 all types stay within 0.04 .. 1.12 dB of the input level
 PASS  TUBE is even-order dominant (2nd harmonic above 3rd)
 PASS  SOFT is odd-order dominant (3rd harmonic well above 2nd)
-  GRIT drive 10 at 9 kHz: aliased energy below 8 kHz is -36.2 dB re the 9 kHz tone
+  GRIT drive 10 at 9 kHz: aliased energy below 8 kHz is -36.0 dB re the 9 kHz tone
   AIR drive 10 at 9 kHz: aliased energy below 8 kHz is -60.4 dB re the 9 kHz tone
-PASS  switching type mid-signal has no click (max sample step 0.0367)
-FAIL  no NaN/inf and bounded output across 5 sample rates x 5 block sizes x 3 types, incl. extreme input
+PASS  switching type mid-signal has no click (max sample step 0.0211)
+PASS  no NaN/inf and bounded output across 5 sample rates x 5 block sizes x 3 types, incl. extreme input
 PASS  mono layout supported
 PASS  state save/load round trip (incl. Drive Type and Power)
 PASS  editor window is 1200 x 675 (ui_tube_default)
@@ -65,4 +65,4 @@ PASS  scaled editor paints the full window at width 1800
 PASS  scaled editor paints the full window at width 2400
 PASS  window size remembered in state
 PASS  remembered size restored on reopen
-FAILURES: 3
+ALL PASS
