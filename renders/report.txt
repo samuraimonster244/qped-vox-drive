@@ -1,4 +1,4 @@
-QPED - CONAN DRIVE offline checks
+QPED - DRIVE offline checks
 PASS  host-reported latency is 0 samples (getLatencySamples = 0)
 PASS  tail length 0
 PASS  Drive 0 passes the input unchanged (max error < 1e-5) for all 6 types at 44.1/48/96k, blocks 1/64/512

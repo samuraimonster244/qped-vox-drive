@@ -1,15 +1,15 @@
-pluginval: D:\a\qped-vox-drive\qped-vox-drive\src\pv\pluginval.exe  plugin: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - CONAN DRIVE.vst3
-Started validating: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - CONAN DRIVE.vst3
-Random seed: 0x29b051d
+pluginval: D:\a\qped-vox-drive\qped-vox-drive\src\pv\pluginval.exe  plugin: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - DRIVE.vst3
+Started validating: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - DRIVE.vst3
+Random seed: 0x1c1b367
 Validation started
 Strictness level: 5
 -----------------------------------------------------------------
-Starting tests in: pluginval / Scan for plugins located in: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - CONAN DRIVE.vst3...
+Starting tests in: pluginval / Scan for plugins located in: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - DRIVE.vst3...
 Num plugins found: 1
 
-Testing plugin: VST3-QPED - CONAN DRIVE-3f836137-817cbd18
-QPED: QPED - CONAN DRIVE v1.0.0
-Completed tests in pluginval / Scan for plugins located in: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - CONAN DRIVE.vst3
+Testing plugin: VST3-QPED - DRIVE-33fe0206-817cbd18
+QPED: QPED - DRIVE v1.0.0
+Completed tests in pluginval / Scan for plugins located in: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - DRIVE.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 Completed tests in pluginval / Open plugin (cold)
@@ -20,8 +20,8 @@ Completed tests in pluginval / Open plugin (warm)
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin info...
 
-Plugin name: QPED - CONAN DRIVE
-Alternative names: QPED - CONAN DRIVE
+Plugin name: QPED - DRIVE
+Alternative names: QPED - DRIVE
 SupportsDoublePrecision: no
 Reported latency: 0
 Reported taillength: 0
