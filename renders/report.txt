@@ -51,14 +51,17 @@ PASS  switching type mid-signal has no click (max sample step 0.0211)
 PASS  no NaN/inf and bounded output across 5 sample rates x 5 block sizes x 3 types, incl. extreme input
 PASS  mono layout supported
 PASS  state save/load round trip (incl. Drive Type and Power)
-PASS  editor window is 1200 x 562 (ui_tube_default)
-PASS  editor window is 1200 x 562 (ui_grit)
-PASS  editor window is 1200 x 562 (ui_air)
-PASS  editor window is 1200 x 562 (ui_power_off)
+PASS  editor window is 1200 x 519 (ui_tube_default)
+PASS  editor window is 1200 x 519 (ui_grit)
+PASS  editor window is 1200 x 519 (ui_air)
+PASS  editor window is 1200 x 519 (ui_power_off)
+PASS  editor window is 1200 x 519 (ui_tape)
+PASS  editor window is 1200 x 519 (ui_xfmr)
+PASS  editor window is 1200 x 519 (ui_soft)
 PASS  editor is resizable
 PASS  editor has a constrainer
 PASS  resize limits 600..2400 wide
-PASS  constrainer keeps the 16:9 aspect
+PASS  constrainer keeps the aspect aspect
 PASS  scaled editor paints the full window at width 600
 PASS  scaled editor paints the full window at width 900
 PASS  scaled editor paints the full window at width 1800
