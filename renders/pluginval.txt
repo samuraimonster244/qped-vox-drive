@@ -1,6 +1,6 @@
 pluginval: D:\a\qped-vox-drive\qped-vox-drive\src\pv\pluginval.exe  plugin: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - DRIVE.vst3
 Started validating: D:\a\qped-vox-drive\qped-vox-drive\src\build\QpedVox_artefacts\Release\VST3\QPED - DRIVE.vst3
-Random seed: 0x11fa587
+Random seed: 0x7a69558
 Validation started
 Strictness level: 5
 -----------------------------------------------------------------
