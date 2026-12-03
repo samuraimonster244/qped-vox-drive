@@ -68,27 +68,30 @@ PASS  scaled editor paints the full window at width 1800
 PASS  scaled editor paints the full window at width 2400
 PASS  window size remembered in state
 PASS  remembered size restored on reopen
-PERF audio  block 64 type 0: 10 s of stereo audio in 56.0 ms = 0.560 % of one core
-PERF audio  block 64 type 1: 10 s of stereo audio in 39.7 ms = 0.397 % of one core
-PERF audio  block 64 type 2: 10 s of stereo audio in 16.3 ms = 0.163 % of one core
-PERF audio  block 64 type 3: 10 s of stereo audio in 17.0 ms = 0.170 % of one core
-PERF audio  block 64 type 4: 10 s of stereo audio in 44.3 ms = 0.443 % of one core
-PERF audio  block 64 type 5: 10 s of stereo audio in 32.8 ms = 0.328 % of one core
-PERF audio  block 512 type 0: 10 s of stereo audio in 50.0 ms = 0.500 % of one core
-PERF audio  block 512 type 1: 10 s of stereo audio in 38.0 ms = 0.380 % of one core
-PERF audio  block 512 type 2: 10 s of stereo audio in 15.5 ms = 0.155 % of one core
-PERF audio  block 512 type 3: 10 s of stereo audio in 16.7 ms = 0.167 % of one core
-PERF audio  block 512 type 4: 10 s of stereo audio in 45.6 ms = 0.456 % of one core
-PERF audio  block 512 type 5: 10 s of stereo audio in 37.0 ms = 0.370 % of one core
-PERF editor open + close: 0.1 ms each (GUI thread stall per open)
-PERF breakdown at width 1200: scr.clear 2.15 ms; pixelate+bloom prep 0.02 ms; bloom draw 0.02 ms; rgb layers 0.05 ms; main layer 0.02 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.39 ms; warp 5.43 ms; glass blit 0.68 ms; skin blit 0.01 ms; pointers+lamps 0.36 ms; 
-PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1200: 37.17 ms, at 20 fps = 74.3 % of one core (GUI thread)
-PERF editor full repaint at width 1200: 37.00 ms per frame, at 30 fps = 111.0 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF breakdown at width 1888: scr.clear 2.25 ms; pixelate+bloom prep 0.02 ms; bloom draw 0.02 ms; rgb layers 0.05 ms; main layer 0.02 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.37 ms; warp 5.04 ms; glass blit 0.65 ms; skin blit 0.01 ms; pointers+lamps 0.35 ms; 
-PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1888: 39.81 ms, at 20 fps = 79.6 % of one core (GUI thread)
-PERF editor full repaint at width 1888: 42.03 ms per frame, at 30 fps = 126.1 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF breakdown at width 2400: scr.clear 2.51 ms; pixelate+bloom prep 0.02 ms; bloom draw 0.02 ms; rgb layers 0.06 ms; main layer 0.02 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.36 ms; warp 4.98 ms; glass blit 0.65 ms; skin blit 0.01 ms; pointers+lamps 0.35 ms; 
-PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 2400: 45.25 ms, at 20 fps = 90.5 % of one core (GUI thread)
-PERF editor full repaint at width 2400: 49.41 ms per frame, at 30 fps = 148.2 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF 4 DRIVE editors open at 1200 px: 233.4 ms for one frame of all four, at 30 fps = 700.2 % of one core
+PERF audio  block 64 type 0: 10 s of stereo audio in 43.4 ms = 0.434 % of one core
+PERF audio  block 64 type 1: 10 s of stereo audio in 31.8 ms = 0.318 % of one core
+PERF audio  block 64 type 2: 10 s of stereo audio in 15.2 ms = 0.152 % of one core
+PERF audio  block 64 type 3: 10 s of stereo audio in 13.6 ms = 0.136 % of one core
+PERF audio  block 64 type 4: 10 s of stereo audio in 36.6 ms = 0.366 % of one core
+PERF audio  block 64 type 5: 10 s of stereo audio in 30.3 ms = 0.303 % of one core
+PERF audio  block 512 type 0: 10 s of stereo audio in 42.9 ms = 0.429 % of one core
+PERF audio  block 512 type 1: 10 s of stereo audio in 31.2 ms = 0.312 % of one core
+PERF audio  block 512 type 2: 10 s of stereo audio in 14.4 ms = 0.144 % of one core
+PERF audio  block 512 type 3: 10 s of stereo audio in 12.6 ms = 0.126 % of one core
+PERF audio  block 512 type 4: 10 s of stereo audio in 35.7 ms = 0.357 % of one core
+PERF audio  block 512 type 5: 10 s of stereo audio in 29.9 ms = 0.299 % of one core
+PERF editor open + close: 0.0 ms each (GUI thread stall per open)
+PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 1200: 22.09 ms
+PERF breakdown at width 1200: scr.clear 0.75 ms; pixelate+bloom prep 0.01 ms; bloom draw 0.02 ms; rgb layers 0.04 ms; main layer 0.01 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.30 ms; warp 3.47 ms; glass blit 0.19 ms; 
+PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1200: 22.83 ms, at 20 fps = 45.7 % of one core (GUI thread)
+PERF editor full repaint at width 1200: 23.01 ms per frame, at 30 fps = 69.0 % of one core (GUI thread)
+PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 1888: 23.71 ms
+PERF breakdown at width 1888: scr.clear 0.86 ms; pixelate+bloom prep 0.01 ms; bloom draw 0.02 ms; rgb layers 0.04 ms; main layer 0.01 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.32 ms; warp 3.54 ms; glass blit 0.19 ms; 
+PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1888: 24.50 ms, at 20 fps = 49.0 % of one core (GUI thread)
+PERF editor full repaint at width 1888: 26.14 ms per frame, at 30 fps = 78.4 % of one core (GUI thread)
+PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 2400: 27.65 ms
+PERF breakdown at width 2400: scr.clear 0.92 ms; pixelate+bloom prep 0.02 ms; bloom draw 0.02 ms; rgb layers 0.04 ms; main layer 0.01 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.32 ms; warp 3.62 ms; glass blit 0.19 ms; 
+PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 2400: 28.50 ms, at 20 fps = 57.0 % of one core (GUI thread)
+PERF editor full repaint at width 2400: 29.27 ms per frame, at 30 fps = 87.8 % of one core (GUI thread)
+PERF 4 DRIVE editors open at 1200 px: 182.1 ms for one frame of all four, at 30 fps = 546.2 % of one core
 ALL PASS
