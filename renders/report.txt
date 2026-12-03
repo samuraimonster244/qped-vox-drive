@@ -68,30 +68,33 @@ PASS  scaled editor paints the full window at width 1800
 PASS  scaled editor paints the full window at width 2400
 PASS  window size remembered in state
 PASS  remembered size restored on reopen
-PERF audio  block 64 type 0: 10 s of stereo audio in 85.5 ms = 0.855 % of one core
-PERF audio  block 64 type 1: 10 s of stereo audio in 67.0 ms = 0.670 % of one core
+PERF audio  block 64 type 0: 10 s of stereo audio in 84.0 ms = 0.840 % of one core
+PERF audio  block 64 type 1: 10 s of stereo audio in 65.7 ms = 0.657 % of one core
 PERF audio  block 64 type 2: 10 s of stereo audio in 30.7 ms = 0.307 % of one core
-PERF audio  block 64 type 3: 10 s of stereo audio in 25.7 ms = 0.257 % of one core
-PERF audio  block 64 type 4: 10 s of stereo audio in 70.0 ms = 0.700 % of one core
-PERF audio  block 64 type 5: 10 s of stereo audio in 54.5 ms = 0.545 % of one core
-PERF audio  block 512 type 0: 10 s of stereo audio in 83.7 ms = 0.837 % of one core
-PERF audio  block 512 type 1: 10 s of stereo audio in 64.5 ms = 0.645 % of one core
-PERF audio  block 512 type 2: 10 s of stereo audio in 29.9 ms = 0.299 % of one core
-PERF audio  block 512 type 3: 10 s of stereo audio in 25.0 ms = 0.250 % of one core
-PERF audio  block 512 type 4: 10 s of stereo audio in 68.5 ms = 0.685 % of one core
-PERF audio  block 512 type 5: 10 s of stereo audio in 54.1 ms = 0.541 % of one core
+PERF audio  block 64 type 3: 10 s of stereo audio in 25.4 ms = 0.254 % of one core
+PERF audio  block 64 type 4: 10 s of stereo audio in 69.1 ms = 0.691 % of one core
+PERF audio  block 64 type 5: 10 s of stereo audio in 53.3 ms = 0.533 % of one core
+PERF audio  block 512 type 0: 10 s of stereo audio in 83.1 ms = 0.831 % of one core
+PERF audio  block 512 type 1: 10 s of stereo audio in 65.4 ms = 0.654 % of one core
+PERF audio  block 512 type 2: 10 s of stereo audio in 29.8 ms = 0.298 % of one core
+PERF audio  block 512 type 3: 10 s of stereo audio in 24.8 ms = 0.248 % of one core
+PERF audio  block 512 type 4: 10 s of stereo audio in 68.7 ms = 0.687 % of one core
+PERF audio  block 512 type 5: 10 s of stereo audio in 52.8 ms = 0.528 % of one core
 PERF editor open + close: 0.0 ms each (GUI thread stall per open)
-PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 1200: 19.27 ms
-PERF breakdown at width 1200: scr.clear 0.69 ms; pixelate+bloom prep 0.01 ms; bloom draw 0.01 ms; rgb layers 0.05 ms; main layer 0.02 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 2.62 ms; warp 2.35 ms; glass blit 0.17 ms; 
-PERF editor animation frame (screen area only, what the 12 Hz timer repaints) at width 1200: 19.68 ms, at 12 fps = 23.6 % of one core (GUI thread)
-PERF editor full repaint at width 1200: 20.14 ms per frame, at 30 fps = 60.4 % of one core (GUI thread)
-PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 1888: 38.53 ms
-PERF breakdown at width 1888: scr.clear 1.50 ms; pixelate+bloom prep 0.02 ms; bloom draw 0.02 ms; rgb layers 0.07 ms; main layer 0.02 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.36 ms; warp 6.19 ms; glass blit 0.44 ms; 
-PERF editor animation frame (screen area only, what the 12 Hz timer repaints) at width 1888: 40.24 ms, at 12 fps = 48.3 % of one core (GUI thread)
-PERF editor full repaint at width 1888: 40.95 ms per frame, at 30 fps = 122.9 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 2400: 46.59 ms
-PERF breakdown at width 2400: scr.clear 2.12 ms; pixelate+bloom prep 0.02 ms; bloom draw 0.02 ms; rgb layers 0.07 ms; main layer 0.02 ms; hot core 0.00 ms; dot mask draw 0.00 ms; meters+text+scanlines 0.36 ms; warp 7.01 ms; glass blit 0.71 ms; 
-PERF editor animation frame (screen area only, what the 12 Hz timer repaints) at width 2400: 48.91 ms, at 12 fps = 58.7 % of one core (GUI thread)
-PERF editor full repaint at width 2400: 49.38 ms per frame, at 30 fps = 148.1 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF 4 DRIVE editors open at 1200 px: 169.3 ms for one frame of all four, at 30 fps = 507.8 % of one core
+PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 1200: 13.96 ms
+PERF A/B at width 1200: v14 pipeline 25.61 ms, new pipeline 14.14 ms, new/v14 = 0.55
+PERF breakdown at width 1200: scr.clear 0.55 ms; pixelate+bloom prep 12.24 ms; bloom draw 0.02 ms; rgb layers 0.09 ms; main layer 0.03 ms; hot core 0.01 ms; dot mask draw 0.00 ms; meters+text+scanlines 2.40 ms; warp 2.37 ms; glass blit 0.19 ms; 
+PERF editor animation frame (screen area only, what the 12 Hz timer repaints) at width 1200: 14.14 ms, at 12 fps = 17.0 % of one core (GUI thread)
+PERF editor full repaint at width 1200: 14.71 ms per frame, at 30 fps = 44.1 % of one core (GUI thread)
+PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 1888: 25.97 ms
+PERF A/B at width 1888: v14 pipeline 26.78 ms, new pipeline 26.54 ms, new/v14 = 0.99
+PERF breakdown at width 1888: scr.clear 1.03 ms; pixelate+bloom prep 12.23 ms; bloom draw 0.03 ms; rgb layers 0.08 ms; main layer 0.03 ms; hot core 0.01 ms; dot mask draw 0.01 ms; meters+text+scanlines 0.50 ms; warp 6.03 ms; glass blit 0.41 ms; 
+PERF editor animation frame (screen area only, what the 12 Hz timer repaints) at width 1888: 26.54 ms, at 12 fps = 31.9 % of one core (GUI thread)
+PERF editor full repaint at width 1888: 27.25 ms per frame, at 30 fps = 81.8 % of one core (GUI thread)
+PERF editor animation frame painted into a preallocated backing store (host-window equivalent) at width 2400: 31.42 ms
+PERF A/B at width 2400: v14 pipeline 29.38 ms, new pipeline 32.42 ms, new/v14 = 1.10
+PERF breakdown at width 2400: scr.clear 1.52 ms; pixelate+bloom prep 13.46 ms; bloom draw 0.03 ms; rgb layers 0.09 ms; main layer 0.03 ms; hot core 0.01 ms; dot mask draw 0.01 ms; meters+text+scanlines 0.51 ms; warp 6.94 ms; glass blit 0.65 ms; 
+PERF editor animation frame (screen area only, what the 12 Hz timer repaints) at width 2400: 32.42 ms, at 12 fps = 38.9 % of one core (GUI thread)
+PERF editor full repaint at width 2400: 38.88 ms per frame, at 30 fps = 116.6 % of one core (GUI thread)  ** longer than the 33 ms timer period **
+PERF 4 DRIVE editors open at 1200 px: 111.3 ms for one frame of all four, at 30 fps = 334.0 % of one core
 ALL PASS
