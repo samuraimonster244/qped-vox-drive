@@ -68,24 +68,24 @@ PASS  scaled editor paints the full window at width 1800
 PASS  scaled editor paints the full window at width 2400
 PASS  window size remembered in state
 PASS  remembered size restored on reopen
-PERF audio  block 64 type 0: 10 s of stereo audio in 65.6 ms = 0.656 % of one core
-PERF audio  block 64 type 1: 10 s of stereo audio in 54.6 ms = 0.546 % of one core
-PERF audio  block 64 type 2: 10 s of stereo audio in 23.7 ms = 0.237 % of one core
-PERF audio  block 64 type 3: 10 s of stereo audio in 19.8 ms = 0.198 % of one core
-PERF audio  block 64 type 4: 10 s of stereo audio in 59.6 ms = 0.596 % of one core
-PERF audio  block 64 type 5: 10 s of stereo audio in 42.1 ms = 0.421 % of one core
-PERF audio  block 512 type 0: 10 s of stereo audio in 65.1 ms = 0.651 % of one core
-PERF audio  block 512 type 1: 10 s of stereo audio in 54.1 ms = 0.541 % of one core
-PERF audio  block 512 type 2: 10 s of stereo audio in 21.8 ms = 0.218 % of one core
-PERF audio  block 512 type 3: 10 s of stereo audio in 19.5 ms = 0.195 % of one core
-PERF audio  block 512 type 4: 10 s of stereo audio in 59.7 ms = 0.597 % of one core
-PERF audio  block 512 type 5: 10 s of stereo audio in 42.1 ms = 0.421 % of one core
+PERF audio  block 64 type 0: 10 s of stereo audio in 68.4 ms = 0.684 % of one core
+PERF audio  block 64 type 1: 10 s of stereo audio in 54.5 ms = 0.545 % of one core
+PERF audio  block 64 type 2: 10 s of stereo audio in 23.8 ms = 0.238 % of one core
+PERF audio  block 64 type 3: 10 s of stereo audio in 19.6 ms = 0.196 % of one core
+PERF audio  block 64 type 4: 10 s of stereo audio in 59.9 ms = 0.599 % of one core
+PERF audio  block 64 type 5: 10 s of stereo audio in 42.4 ms = 0.424 % of one core
+PERF audio  block 512 type 0: 10 s of stereo audio in 67.6 ms = 0.676 % of one core
+PERF audio  block 512 type 1: 10 s of stereo audio in 54.0 ms = 0.540 % of one core
+PERF audio  block 512 type 2: 10 s of stereo audio in 23.1 ms = 0.231 % of one core
+PERF audio  block 512 type 3: 10 s of stereo audio in 18.9 ms = 0.189 % of one core
+PERF audio  block 512 type 4: 10 s of stereo audio in 59.1 ms = 0.591 % of one core
+PERF audio  block 512 type 5: 10 s of stereo audio in 43.0 ms = 0.430 % of one core
 PERF editor open + close: 0.0 ms each (GUI thread stall per open)
-PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1200: 33.73 ms, at 20 fps = 67.5 % of one core (GUI thread)
-PERF editor full repaint at width 1200: 34.23 ms per frame, at 30 fps = 102.7 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1888: 35.85 ms, at 20 fps = 71.7 % of one core (GUI thread)
-PERF editor full repaint at width 1888: 37.05 ms per frame, at 30 fps = 111.1 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 2400: 39.93 ms, at 20 fps = 79.9 % of one core (GUI thread)
-PERF editor full repaint at width 2400: 42.45 ms per frame, at 30 fps = 127.4 % of one core (GUI thread)  ** longer than the 33 ms timer period **
-PERF 4 DRIVE editors open at 1200 px: 214.4 ms for one frame of all four, at 30 fps = 643.3 % of one core
+PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1200: 31.15 ms, at 20 fps = 62.3 % of one core (GUI thread)
+PERF editor full repaint at width 1200: 32.42 ms per frame, at 30 fps = 97.3 % of one core (GUI thread)
+PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 1888: 33.15 ms, at 20 fps = 66.3 % of one core (GUI thread)
+PERF editor full repaint at width 1888: 35.26 ms per frame, at 30 fps = 105.8 % of one core (GUI thread)  ** longer than the 33 ms timer period **
+PERF editor animation frame (screen area only, what the 20 Hz timer repaints) at width 2400: 38.95 ms, at 20 fps = 77.9 % of one core (GUI thread)
+PERF editor full repaint at width 2400: 40.41 ms per frame, at 30 fps = 121.2 % of one core (GUI thread)  ** longer than the 33 ms timer period **
+PERF 4 DRIVE editors open at 1200 px: 210.3 ms for one frame of all four, at 30 fps = 631.0 % of one core
 ALL PASS
